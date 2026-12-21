@@ -710,3 +710,37 @@
 .md-typeset .dx-hero__code pre > code {
   padding-right: 2.6rem;
 }
+
+/* ── Compare with three columns ──────────────────────────── */
+.md-typeset .dx-compare.dx-compare--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.md-typeset .dx-compare.dx-compare--3 > div {
+  padding: 0.8rem 0.9rem;
+  font-size: 0.74rem;
+}
+
+/* ── Callout strip: one line and a few buttons ───────────── */
+.md-typeset .dx-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--dx-accent) 40%, transparent);
+  border-radius: var(--dx-radius);
+  background: var(--dx-accent-soft);
+}
+
+.md-typeset .dx-callout p {
+  margin: 0;
+}
+
+.md-typeset .dx-callout .md-button {
+  margin: 0.15rem 0.3rem 0.15rem 0;
+  padding: 0.35em 1.1em;
+  font-size: 0.7rem;
+}

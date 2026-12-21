@@ -57,7 +57,7 @@ dx-docs/
 │   │   ├── stream/     # DX-Stream docs
 │   │   ├── model-zoo/  # DX-ModelZoo docs
 │   │   └── ai-studio/  # DX AI Studio docs
-│   ├── tutorials/      # Step-by-step tutorials and demos
+│   ├── guides/         # Concept articles, step-by-step tutorials and demos
 │   └── reference/      # Release notes and glossary
 ├── snippets/           # Shared Markdown included with --8<-- (not built as pages); abbreviations.md feeds the glossary tooltips
 ├── mkdocs.yml          # Site configuration and nav

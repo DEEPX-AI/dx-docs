@@ -1,15 +1,31 @@
 ---
-title: Tutorials
-description: Hands on tutorials and complete demo applications that run on a DEEPX NPU.
+title: Guides
+description: Concept articles, hands on tutorials and complete demo applications for DEEPX NPUs.
 ---
 
-# Tutorials
+# Guides
 
-These tutorials let you learn the DEEPX SDK step by step and then run complete demo applications on our NPU. Each page lists what you need, the exact commands and the result you should see.
+These guides explain the ideas behind an NPU, teach you the DEEPX SDK step by step and let you run complete demo applications on our NPU. Each page lists what you need, the exact commands and the result you should see.
+
+## Understand
+
+<div class="grid cards" markdown>
+
+- :material-chip: **What is an NPU?**
+
+    ---
+
+    A plain language tour of the chip: what it does, why it is fast on little power, and the technical details for those who want them.
+
+    <span class="dx-pill dx-pill--easy">For everyone</span>
+
+    [:octicons-arrow-right-24: Read the article](what-is-an-npu.md)
+
+</div>
 
 ## Pick your path
 
-* New to NPUs: read [NPU basics](../get-started/npu-basics.md), then run [Your first model](../get-started/quickstart.md).
+* New to NPUs: read [What is an NPU?](what-is-an-npu.md), then run [Your first model](../get-started/quickstart.md).
 * New to the SDK: start with [Set up the tutorials](setup.md), then [Run the DX-APP examples](dx-app.md).
 * Want to see a complete application: pick a [demo](#demos) that matches your hardware.
 * Want a ready made model: [DX-ModelZoo](../tools/model-zoo/index.md).

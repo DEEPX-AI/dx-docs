@@ -35,6 +35,15 @@ curl -fsSL https://raw.githubusercontent.com/DEEPX-AI/dx-runtime/main/oneline-in
 </div>
 </div>
 
+<div class="dx-callout" markdown>
+<div markdown>
+**New to NPUs?** Start here, no background needed.
+</div>
+<div markdown>
+[What is an NPU?](guides/what-is-an-npu.md){ .md-button .md-button--primary } [NPU basics](get-started/npu-basics.md){ .md-button } [All guides](guides/index.md){ .md-button }
+</div>
+</div>
+
 ## How it works
 
 Your model becomes one compiled file, and that file runs on the NPU.

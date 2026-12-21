@@ -308,13 +308,13 @@ You do not have to write everything yourself.
 
     [:octicons-arrow-right-24: DX-ModelZoo](../tools/model-zoo/index.md)
 
-- :material-book-open-variant: **Tutorials**
+- :material-book-open-variant: **Guides**
 
     ---
 
     Step by step guides and complete demo applications: YOLO26, CLIP, OCR, hand landmarks and more.
 
-    [:octicons-arrow-right-24: Tutorials](../tutorials/index.md)
+    [:octicons-arrow-right-24: Guides](../guides/index.md)
 
 </div>
 
