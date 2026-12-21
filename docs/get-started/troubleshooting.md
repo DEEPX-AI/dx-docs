@@ -50,7 +50,7 @@ sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0 make
 ImportError: libGL.so.1: cannot open shared object file: No such file or directory
 ```
 
-DX-COM uses `opencv-python`, which needs the system OpenGL and GLib libraries. Install `libgl1 libglib2.0-0` (Debian, Ubuntu) or `mesa-libGL glib2` (Fedora, RHEL, CentOS) as shown in [Install](install.md#pip-recommended).
+DX-COM uses `opencv-python`, which needs the system OpenGL and GLib libraries. Install `libgl1 libglib2.0-0` (Debian, Ubuntu) or `mesa-libGL glib2` (Fedora, RHEL, CentOS) as shown in [Install](install.md#step-1-install-the-system-libraries).
 
 ### No matching distribution found for dx-com
 
@@ -62,7 +62,7 @@ ERROR: No matching distribution found for dx-com==2.4.0
 
 ### pip install dx-engine fails
 
-The only `dx-engine` release on PyPI (3.4.0) is yanked. Install the `dx_engine` wheel that comes with DX-RT instead. With the APT or one line route the wheels are in `/usr/share/libdxrt-bin/python`, see [Install](install.md#option-a-apt-repository-recommended). With the suite clone, `./dx-runtime/install.sh` installs it into `dx-runtime/venv-dx-runtime`.
+The only `dx-engine` release on PyPI (3.4.0) is yanked. Install the `dx_engine` wheel that comes with DX-RT instead. With the APT or one line route the wheels are in `/usr/share/libdxrt-bin/python`, see [Install](install.md#step-3-install-the-python-package). With the suite clone, `./dx-runtime/install.sh` installs it into `dx-runtime/venv-dx-runtime`.
 
 ### RuntimeError on import dx_engine about a version mismatch
 

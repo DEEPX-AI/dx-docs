@@ -13,14 +13,17 @@ theme:
     - content.code.copy
     - content.code.annotate
     - content.tabs.link
+    - content.tooltips
     - navigation.tabs
     - navigation.tabs.sticky
+    - navigation.sections
     - navigation.indexes
     - navigation.top
     - navigation.path
     - navigation.footer
     - navigation.instant
     - navigation.instant.progress
+    - navigation.tracking
     - toc.follow
     - search.highlight
     - search.suggest
@@ -84,14 +87,17 @@ plugins:
           - reference/*.md
 
 markdown_extensions:
+  - abbr
   - admonition
   - attr_list
+  - def_list
   - tables
   - toc:
       permalink: true
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.inlinehilite
+  - pymdownx.keys
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -103,6 +109,8 @@ markdown_extensions:
       base_path:
         - .
       check_paths: true
+      auto_append:
+        - snippets/abbreviations.md
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -112,8 +120,11 @@ nav:
   - Home: index.md
   - Get started:
       - get-started/index.md
+      - "NPU basics": get-started/npu-basics.md
       - "Install": get-started/install.md
-      - "Quickstart": get-started/quickstart.md
+      - "Your first model": get-started/quickstart.md
+      - "Benchmark and tune": get-started/benchmark.md
+      - "Build your application": get-started/build-your-app.md
       - "Compatibility": get-started/compatibility.md
       - "Troubleshooting": get-started/troubleshooting.md
   - Compiler:

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="AI model">
+  <g stroke="#7b88a8" stroke-width="1.4" opacity="0.75">
+    <path d="M30 25L80 18M30 25L80 55M30 25L80 92M30 55L80 18M30 55L80 55M30 55L80 92M30 85L80 18M30 85L80 55M30 85L80 92M80 18L130 38M80 18L130 72M80 55L130 38M80 55L130 72M80 92L130 38M80 92L130 72"/>
+  </g>
+  <g fill="#fff" stroke="#3d4a73" stroke-width="2.5">
+    <circle cx="30" cy="25" r="8"/><circle cx="30" cy="55" r="8"/><circle cx="30" cy="85" r="8"/>
+    <circle cx="130" cy="38" r="8"/><circle cx="130" cy="72" r="8"/>
+  </g>
+  <g fill="#00bcd4" stroke="#0097a7" stroke-width="2.5">
+    <circle cx="80" cy="18" r="8"/><circle cx="80" cy="55" r="8"/><circle cx="80" cy="92" r="8"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 110" role="img" aria-label="Compiled .dxnn file">
+  <path d="M48 8h46l22 22v66a6 6 0 0 1-6 6H48a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fff" stroke="#3d4a73" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M94 8v16a6 6 0 0 0 6 6h16" fill="#e3f8fb" stroke="#3d4a73" stroke-width="2.5" stroke-linejoin="round"/>
+  <g stroke="#7b88a8" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M54 44h14M74 44h8M88 44h16M54 54h8M68 54h18M92 54h10"/>
+  </g>
+  <rect x="50" y="66" width="60" height="24" rx="5" fill="#00bcd4"/>
+  <text x="80" y="83" text-anchor="middle" font-family="JetBrains Mono, Menlo, monospace" font-size="13" font-weight="700" fill="#0f1322">.dxnn</text>
+</svg>
