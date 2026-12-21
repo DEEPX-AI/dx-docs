@@ -5,7 +5,7 @@ description: Complete DX-RT example programs in Python and C++, from a first inf
 
 # DX-RT examples
 
-These examples walk from a first synchronous program to a pipelined async application, and point you to the matching example program in the DX-RT repository. For step by step notebooks, see [Run models with DX-RT](../tutorials/runtime.md) in the Tutorials tab.
+These examples walk from a first synchronous program to a pipelined async application, and point you to the matching example program in the DX-RT repository. For step by step notebooks, see [Run models with DX-RT](../guides/runtime.md) in the Guides tab.
 
 ## Before you start
 
@@ -337,4 +337,4 @@ At exit, `profiler.json` is written to the working directory. Plot it as shown i
 * [Run inference](run-inference.md)
 * [Configuration](configuration.md)
 * [DX-Fit](dx-fit.md)
-* [Tutorials for the whole SDK](../tutorials/index.md)
+* [Guides for the whole SDK](../guides/index.md)

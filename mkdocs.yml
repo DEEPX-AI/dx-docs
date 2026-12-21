@@ -13,14 +13,17 @@ theme:
     - content.code.copy
     - content.code.annotate
     - content.tabs.link
+    - content.tooltips
     - navigation.tabs
     - navigation.tabs.sticky
+    - navigation.sections
     - navigation.indexes
     - navigation.top
     - navigation.path
     - navigation.footer
     - navigation.instant
     - navigation.instant.progress
+    - navigation.tracking
     - toc.follow
     - search.highlight
     - search.suggest
@@ -78,20 +81,23 @@ plugins:
         Tools:
           - tools/*.md
           - tools/**/*.md
-        Tutorials:
-          - tutorials/*.md
+        Guides:
+          - guides/*.md
         Reference:
           - reference/*.md
 
 markdown_extensions:
+  - abbr
   - admonition
   - attr_list
+  - def_list
   - tables
   - toc:
       permalink: true
   - pymdownx.details
   - pymdownx.highlight
   - pymdownx.inlinehilite
+  - pymdownx.keys
   - pymdownx.superfences:
       custom_fences:
         - name: mermaid
@@ -103,6 +109,8 @@ markdown_extensions:
       base_path:
         - .
       check_paths: true
+      auto_append:
+        - snippets/abbreviations.md
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -112,8 +120,11 @@ nav:
   - Home: index.md
   - Get started:
       - get-started/index.md
+      - "NPU basics": get-started/npu-basics.md
       - "Install": get-started/install.md
-      - "Quickstart": get-started/quickstart.md
+      - "Your first model": get-started/quickstart.md
+      - "Benchmark and tune": get-started/benchmark.md
+      - "Build your application": get-started/build-your-app.md
       - "Compatibility": get-started/compatibility.md
       - "Troubleshooting": get-started/troubleshooting.md
   - Compiler:
@@ -230,30 +241,32 @@ nav:
       - "Agent driven development (Beta)":
           - "Agent driven development": tools/agent-driven-development.md
           - "Agent showcases": tools/agent-showcases.md
-  - Tutorials:
-      - tutorials/index.md
+  - Guides:
+      - guides/index.md
+      - "Concepts":
+          - "What is an NPU?": guides/what-is-an-npu.md
       - "Learn the SDK":
-          - "Set up the tutorials": tutorials/setup.md
-          - "Run the DX-APP examples": tutorials/dx-app.md
-          - "Deploy a custom model": tutorials/custom-model.md
-          - "Build a DX-Stream pipeline": tutorials/dx-stream.md
-          - "Compile models with DX-COM": tutorials/compiler.md
-          - "Run models with DX-RT": tutorials/runtime.md
+          - "Set up the tutorials": guides/setup.md
+          - "Run the DX-APP examples": guides/dx-app.md
+          - "Deploy a custom model": guides/custom-model.md
+          - "Build a DX-Stream pipeline": guides/dx-stream.md
+          - "Compile models with DX-COM": guides/compiler.md
+          - "Run models with DX-RT": guides/runtime.md
       - "Demos":
-          - "PP-OCRv6 camera OCR": tutorials/ocr-camera.md
-          - "PP-OCR web demo": tutorials/ocr-web-demo.md
-          - "YOLO multi channel": tutorials/yolo-multi-channel.md
-          - "YOLO26 four tasks": tutorials/yolo26-four-tasks.md
-          - "YOLO26 C++ applications": tutorials/yolo26-apps.md
-          - "YOLO26 four channel on RK3588": tutorials/yolo26-rk3588.md
-          - "CLIP in C++": tutorials/clip-cpp.md
-          - "CLIP in Python": tutorials/clip-python.md
-          - "CLIP multi channel demo": tutorials/clip-multi-channel.md
-          - "Hand landmarks": tutorials/hand-landmarks.md
-          - "PIDNet segmentation": tutorials/pidnet.md
-          - "RapidDoc document parsing": tutorials/rapiddoc.md
+          - "PP-OCRv6 camera OCR": guides/ocr-camera.md
+          - "PP-OCR web demo": guides/ocr-web-demo.md
+          - "YOLO multi channel": guides/yolo-multi-channel.md
+          - "YOLO26 four tasks": guides/yolo26-four-tasks.md
+          - "YOLO26 C++ applications": guides/yolo26-apps.md
+          - "YOLO26 four channel on RK3588": guides/yolo26-rk3588.md
+          - "CLIP in C++": guides/clip-cpp.md
+          - "CLIP in Python": guides/clip-python.md
+          - "CLIP multi channel demo": guides/clip-multi-channel.md
+          - "Hand landmarks": guides/hand-landmarks.md
+          - "PIDNet segmentation": guides/pidnet.md
+          - "RapidDoc document parsing": guides/rapiddoc.md
       - "Reference":
-          - "Platform notes": tutorials/platform-notes.md
+          - "Platform notes": guides/platform-notes.md
   - Reference:
       - reference/index.md
       - "Release notes": reference/release-notes.md

@@ -49,7 +49,7 @@ dx-docs/
 ├── docs/               # Markdown source files (one folder per top tab)
 │   ├── index.md        # Homepage
 │   ├── assets/         # Images and static files
-│   ├── get-started/    # Overview, install, quickstart, compatibility, troubleshooting
+│   ├── get-started/    # Overview, NPU basics, install, first model, benchmark, build your app, compatibility, troubleshooting
 │   ├── compiler/       # DX-COM compiler docs
 │   ├── runtime/        # DX-RT runtime docs
 │   ├── tools/          # Benchmark, Kubernetes, DX-Edge, agent dev
@@ -57,9 +57,9 @@ dx-docs/
 │   │   ├── stream/     # DX-Stream docs
 │   │   ├── model-zoo/  # DX-ModelZoo docs
 │   │   └── ai-studio/  # DX AI Studio docs
-│   ├── tutorials/      # Step-by-step tutorials and demos
+│   ├── guides/         # Concept articles, step-by-step tutorials and demos
 │   └── reference/      # Release notes and glossary
-├── snippets/           # Shared Markdown included with --8<-- (not built as pages)
+├── snippets/           # Shared Markdown included with --8<-- (not built as pages); abbreviations.md feeds the glossary tooltips
 ├── mkdocs.yml          # Site configuration and nav
 ├── CONTRIBUTING.md     # How to contribute, writing guide and README rule (not published)
 └── requirements.txt    # Python dependencies

@@ -1,28 +1,41 @@
-<!-- Single source of truth for the quick compiler install.
+<!-- Single source of truth for the compiler install.
      Included in docs/get-started/install.md and docs/compiler/index.md.
-     Edit only here. -->
+     Edit only here. No "#" page title: only "##" and lower headings.
+     Links start with ../get-started/, which resolves from every include site. -->
 
 ## Install the compiler
 
-### Pre-installation requirements
+The three steps below are the easy path. The one line script, the repository script, Docker and local wheels are at the end of this section.
 
-Install the system libraries that `dx-com` depends on before installing the Python package.
+??? info "Supported hosts"
 
-=== "Debian / Ubuntu"
+    * **OS**: Linux only, no Windows. Ubuntu 20.04 to 26.04, Debian 11 or later, Fedora 42 to 45, RHEL 9 and 10, CentOS Stream 9 and 10, with glibc 2.31 or later
+    * **Architecture**: x86_64 only, no aarch64
+    * **Python**: 3.8 to 3.14
+    * **NPU**: not needed
+
+### Step 1. Install the system libraries
+
+DX-COM bundles OpenCV, which needs the OpenGL and GLib libraries of the system.
+
+=== "Ubuntu and Debian"
 
     ```bash
-    sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0 make # (1)!
+    sudo apt-get update
+    sudo apt-get install -y --no-install-recommends libgl1 libglib2.0-0 make python3-venv # (1)!
     ```
 
-    1. `libgl1` and `libglib2.0-0` are required by OpenCV which is bundled with `dx-com`. `make` is used by some build steps.
+    1. `libgl1` and `libglib2.0-0` are needed by the OpenCV inside DX-COM, `make` by some build steps and `python3-venv` by Step 2. Older guides install `libgl1-mesa-glx`: see [Troubleshooting](../get-started/troubleshooting.md#package-libgl1-mesa-glx-has-no-installation-candidate).
 
 === "Fedora"
 
     ```bash
-    sudo dnf install -y mesa-libGL glib2 make
+    sudo dnf install -y mesa-libGL glib2 make # (1)!
     ```
 
-=== "RHEL / CentOS 9–10"
+    1. `mesa-libGL` and `glib2` are needed by the OpenCV inside DX-COM, `make` by some build steps.
+
+=== "RHEL and CentOS Stream"
 
     ```bash
     sudo dnf install -y dnf-plugins-core
@@ -30,142 +43,131 @@ Install the system libraries that `dx-com` depends on before installing the Pyth
     sudo dnf install -y mesa-libGL glib2 make
     ```
 
-    1. `mesa-libGL` lives in the CodeReady Builder (CRB) repository on RHEL/CentOS — enable it first.
+    1. On RHEL 9 and 10 and CentOS Stream 9 and 10, `mesa-libGL` lives in the CodeReady Builder (CRB) repository. Enable it first.
 
-### Install
+### Step 2. Install DX-COM
 
-=== "PyPI (recommended)"
+```bash
+python3 -m venv ~/dx-com-venv # (1)!
+source ~/dx-com-venv/bin/activate # (2)!
+pip install dx-com # (3)!
+```
 
-    ```bash
-    pip install dx-com # (1)!
-    ```
+1. Creates an isolated Python environment at `~/dx-com-venv`. Any path works. DX-COM pulls in `torch`, `onnxruntime` and OpenCV, so its own environment keeps your system Python clean and is easy to remove later.
+2. Activates it. Run this line again in every new terminal before you use `dxcom`.
+3. Installs DX-COM from PyPI. The first install downloads several GB. `pip install dx-com==2.5.0` pins this release. With [uv](https://docs.astral.sh/uv/) the install is faster: `uv pip install dx-com`.
 
-    1. Installs DX-COM and all its dependencies (PyTorch, ONNX Runtime, OpenCV and others). The first install downloads several GB.
-
-=== "One-line script"
-
-    ```bash
-    curl -fsSL https://raw.githubusercontent.com/DEEPX-AI/dx-compiler/main/oneline-install.sh | sh # (1)!
-    ```
-
-    1. Creates a dedicated virtualenv at `~/deepx/venv-dx-compiler`, installs `dx-com` and links the `dxcom` launcher to `~/.local/bin`. No repository clone required.
-
-    Available environment variables to customise the install:
-
-    | Variable | Default | Description |
-    |---|---|---|
-    | `DX_VERSION` | latest on PyPI | Pin a specific `dx-com` release, e.g. `DX_VERSION=2.5.0` |
-    | `DX_INSTALL_DIR` | `~/deepx` | Root directory for the virtualenv |
-    | `DX_BIN_DIR` | `~/.local/bin` | Where the `dxcom` launcher is linked |
-    | `DX_NO_UV` | — | Set to `1` to force pip instead of uv |
-    | `UV_PIN` | pinned by default | Bootstrap a specific uv release |
-
-    **System-wide install** (shared machine):
-
-    ```bash
-    curl -fsSL https://raw.githubusercontent.com/DEEPX-AI/dx-compiler/main/oneline-install.sh \
-      | sudo DX_INSTALL_DIR=/opt/deepx DX_BIN_DIR=/usr/local/bin sh
-    ```
-
-=== "uv"
-
-    ```bash
-    uv pip install dx-com # (1)!
-    ```
-
-    1. Uses [uv](https://docs.astral.sh/uv/)'s faster resolver — significantly quicker than plain pip for large dependency sets like PyTorch and ONNX Runtime.
-
-=== "Local wheel"
-
-    Download the wheel matching your Python version from the [S/W Download](https://developer.deepx.ai/sw-download/) page and install it directly:
-
-    ```bash
-    pip install dx_com-<VERSION>-cp312-cp312-manylinux_2_31_x86_64.whl # (1)!
-    ```
-
-    1. Replace `cp312` with your Python tag (e.g. `cp310` for Python 3.10). Wheels are tagged `manylinux_2_31_x86_64` and require glibc ≥ 2.31 (Ubuntu 20.04+, RHEL/CentOS 9+, Fedora 42+).
-
-Works on x86_64 Linux. DX-COM does not run on Windows.
-
-Verify:
+### Step 3. Verify the compiler
 
 ```bash
 dxcom -v # (1)!
 python3 -c "import dx_com; print(dx_com.__version__)" # (2)!
 ```
 
-1. Prints the CLI version.
-2. Verifies the Python package is importable and prints its version string.
+1. Prints the version of the `dxcom` command line tool.
+2. Checks that the `dx_com` Python module imports and prints its version. An `ImportError` about `libGL.so.1` means Step 1 is missing.
 
-??? tip "How to set up a virtual environment first (recommended)"
+If a command fails, see [Troubleshooting](../get-started/troubleshooting.md#install-errors).
 
-    Installing into a virtual environment keeps `dx-com` and its large dependencies (PyTorch, ONNX Runtime, OpenCV) isolated from your system Python. DX-COM pulls in several GB on first install, so an isolated environment also makes it easy to remove later.
+??? note "Other ways to install the compiler"
 
-    **With the standard `venv` module**
+    | You want | Route |
+    |---|---|
+    | `dxcom` on your `PATH` without a clone, on Debian or Ubuntu | One line script |
+    | The sample models and calibration data as well | Install script in the repository |
+    | An isolated setup or CI | Docker |
+    | A wheel file instead of PyPI | Local wheel |
+
+    === "One line script"
+
+        Creates a virtual environment, installs `dx-com` from PyPI into it and links the `dxcom` launcher into your `PATH`. Debian and Ubuntu only: it installs `libgl1-mesa-dev` and `libglib2.0-0` with `apt`, so it needs root or `sudo`.
+
+        ```bash
+        curl -fsSL https://raw.githubusercontent.com/DEEPX-AI/dx-compiler/main/oneline-install.sh | sh # (1)!
+        dxcom --help
+        ```
+
+        1. The environment lands in `~/deepx/venv-dx-compiler` and the launcher in `~/.local/bin`. No repository clone. It does not download the sample models; clone the repository for those.
+
+        | Variable | Meaning | Default |
+        |---|---|---|
+        | `DX_VERSION` | `dx-com` release to install | Newest on PyPI |
+        | `DX_INSTALL_DIR` | Install root; the environment is `$DX_INSTALL_DIR/venv-dx-compiler` | `~/deepx` |
+        | `DX_BIN_DIR` | Where the `dxcom` launcher is linked | `~/.local/bin` |
+        | `DX_NO_UV` | Set to `1` to install with pip instead of uv | unset |
+        | `UV_PIN` | uv release to bootstrap | pinned in the script |
+
+        System wide install on a shared machine:
+
+        ```bash
+        curl -fsSL https://raw.githubusercontent.com/DEEPX-AI/dx-compiler/main/oneline-install.sh | sudo DX_INSTALL_DIR=/opt/deepx DX_BIN_DIR=/usr/local/bin sh
+        ```
+
+    === "Install script in the repository"
+
+        Use this route when you want the sample models and calibration data, or when you work in the full suite clone (the folder is `dx-all-suite/dx-compiler`).
+
+        ```bash
+        git clone https://github.com/DEEPX-AI/dx-compiler.git
+        cd dx-compiler
+        ./install.sh # (1)!
+        source ./venv-dx-compiler/bin/activate # (2)!
+        dxcom -v
+        ```
+
+        1. Installs the system packages, creates `venv-dx-compiler` and installs DX-COM 2.5.0 (the version in `compiler.properties`). It uses uv when uv is installed and pip otherwise. Without `--python_version` it uses the OS default `python3`.
+        2. Activates the environment the script created.
+
+        | Option | Effect |
+        |---|---|
+        | `--target=<module>` | Module to install: `dx_com` or `all` (default `all`) |
+        | `--python_version=<version>` | Python version to use, for example `3.12` |
+        | `--venv_path=<path>` | Environment path (default `venv-dx-compiler` in the repository) |
+        | `--venv_symlink_target_path=<dir>` | Create the environment there and link to it |
+        | `--system-site-packages` | Create the environment with access to system packages |
+        | `-f`, `--venv-force-remove` | Remove and recreate the environment (default on) |
+        | `-r`, `--venv-reuse` | Reuse an existing valid environment |
+        | `--uv=true`, `--uv=false` | `true` installs uv if missing and uses it; `false` forces pip |
+        | `--force=true`, `--force=false` | Reinstall even if already installed (default `true`) |
+        | `--archive_mode=y` | Download wheels for offline use with pip (default `n`) |
+        | `--docker_volume_path=<path>` | Docker volume path (container builds only) |
+        | `--verbose` | Verbose logging |
+
+        DX-TRON is no longer part of the SDK: `--target=dx_tron` fails with a migration message. To inspect a compiled model, run `dxcom` with `--export_html` and open the generated `<model>_summary.html`.
+
+    === "Docker"
+
+        The compiler image runs on `linux/amd64` only and needs no NPU. Command and image tags: [Docker](../get-started/install.md#docker).
+
+    === "Local wheel"
+
+        Download the wheel for your Python version from the [S/W Download](https://developer.deepx.ai/sw-download/) page and install it into your environment:
+
+        ```bash
+        pip install dx_com-<VERSION>-cp312-cp312-manylinux_2_31_x86_64.whl # (1)!
+        ```
+
+        1. Replace `cp312` with your Python tag, for example `cp310` for Python 3.10. The wheels are tagged `manylinux_2_31_x86_64` and need glibc 2.31 or later (`ldd --version`).
+
+    !!! note "Older DX-COM versions"
+        `dx-com` 2.4.0 and 2.3.0 were removed from PyPI and cannot be installed with pip. Use 2.4.1 or later, or get the wheel from the [S/W Download](https://developer.deepx.ai/sw-download/) page.
+
+??? note "Uninstall the compiler"
+
+    Installed with pip (Step 2):
 
     ```bash
-    python3 -m venv ~/dx-com-venv # (1)!
-    source ~/dx-com-venv/bin/activate # (2)!
-    pip install dx-com
+    pip uninstall dx-com # (1)!
     ```
 
-    1. Creates an isolated Python environment at `~/dx-com-venv`. The folder can be placed anywhere.
-    2. Activates the environment. Must be run again at the start of every new terminal session.
+    1. Or delete the whole environment: `rm -rf ~/dx-com-venv`.
 
-    **With a specific Python version** (e.g. 3.12)
-
-    ```bash
-    python3.12 -m venv ~/dx-com-venv # (1)!
-    source ~/dx-com-venv/bin/activate
-    pip install dx-com
-    ```
-
-    1. Replace `3.12` with any supported version from 3.8 to 3.14. Run `python3 --version` to check what is installed on your system.
-
-    **With [uv](https://docs.astral.sh/uv/)** (faster downloads, automatic Python management)
-
-    ```bash
-    curl -LsSf https://astral.sh/uv/install.sh | sh # (1)!
-    ```
-
-    1. Downloads and installs uv globally. Only needs to be done once per machine.
-
-    ```bash
-    uv venv ~/dx-com-venv --python 3.12 # (1)!
-    source ~/dx-com-venv/bin/activate # (2)!
-    uv pip install dx-com # (3)!
-    ```
-
-    1. Creates the environment. If Python 3.12 is not installed, uv downloads it automatically.
-    2. Activates the environment.
-    3. Installs DX-COM using uv's faster resolver — significantly quicker than plain pip for large packages like PyTorch.
-
-    To deactivate run `deactivate`. To remove entirely: `rm -rf ~/dx-com-venv`.
-
-    !!! note "Activate before every session"
-        `dxcom` and `import dx_com` only work while the environment is active. Activate it at the start of each terminal session with `source ~/dx-com-venv/bin/activate`.
-
-??? tip "Uninstall"
-
-    **If installed via the one-line script:**
+    Installed with the one line script:
 
     ```bash
     curl -fsSL https://raw.githubusercontent.com/DEEPX-AI/dx-compiler/main/oneline-uninstall.sh | sh # (1)!
     ```
 
-    1. Removes the virtualenv and the `dxcom` launcher. Pass the same `DX_INSTALL_DIR` / `DX_BIN_DIR` you used at install time if you changed the defaults.
+    1. Removes the environment and the `dxcom` launcher. Pass the same `DX_INSTALL_DIR` and `DX_BIN_DIR` you installed with, for example `sudo DX_INSTALL_DIR=/opt/deepx DX_BIN_DIR=/usr/local/bin sh` for the system wide install.
 
-    For the system-wide install:
-
-    ```bash
-    curl -fsSL https://raw.githubusercontent.com/DEEPX-AI/dx-compiler/main/oneline-uninstall.sh \
-      | sudo DX_INSTALL_DIR=/opt/deepx DX_BIN_DIR=/usr/local/bin sh
-    ```
-
-    **If installed via pip into a virtualenv:**
-
-    ```bash
-    pip uninstall dx-com
-    # or remove the entire environment:
-    rm -rf ~/dx-com-venv
-    ```
+    Installed with the repository script: run `./uninstall.sh` in the `dx-compiler` repository.

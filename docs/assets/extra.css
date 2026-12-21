@@ -1,77 +1,335 @@
-/* ── Logo size ───────────────────────────────────────────── */
+/* ──────────────────────────────────────────────────────────
+   DEEPX SDK Docs: brand tokens
+   ────────────────────────────────────────────────────────── */
+:root {
+  --md-primary-fg-color:        #1a1f36;
+  --md-primary-fg-color--light: #2d3461;
+  --md-primary-fg-color--dark:  #0f1322;
+  --md-accent-fg-color:         #00a3bd;
+  --dx-accent:                  #00bcd4;
+  --dx-accent-soft:             rgba(0, 188, 212, 0.14);
+  --dx-easy:                    #1b9e62;
+  --dx-easy-soft:               rgba(27, 158, 98, 0.14);
+  --dx-optional:                #4c6ef5;
+  --dx-optional-soft:           rgba(76, 110, 245, 0.14);
+  --dx-advanced:                #e8590c;
+  --dx-advanced-soft:           rgba(232, 89, 12, 0.14);
+  --dx-radius:                  0.7rem;
+  --dx-shadow:                  0 6px 24px rgba(15, 19, 34, 0.08);
+}
+
+[data-md-color-scheme="slate"] {
+  --dx-accent-soft:   rgba(0, 188, 212, 0.18);
+  --dx-easy-soft:     rgba(27, 158, 98, 0.22);
+  --dx-optional-soft: rgba(76, 110, 245, 0.22);
+  --dx-advanced-soft: rgba(232, 89, 12, 0.22);
+  --dx-shadow:        0 6px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Header ──────────────────────────────────────────────── */
 .md-header__button.md-logo img {
   height: 16px;
   width: auto;
 }
 
-/* ── Brand color ─────────────────────────────────────────── */
-:root {
-  --md-primary-fg-color:        #1a1f36;
-  --md-primary-fg-color--light: #2d3461;
-  --md-primary-fg-color--dark:  #0f1322;
-  --md-accent-fg-color:         #00bcd4;
-}
-
-/* ── Header: "DEEPX | SDK Docs" ──────────────────────────── */
 .md-header__title {
   margin-left: 0.4rem;
   padding-left: 0.8rem;
   border-left: 1px solid color-mix(in srgb, currentColor 35%, transparent);
 }
 
-/* ── Homepage hero ───────────────────────────────────────── */
+.md-tabs__link {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* ── Hero ────────────────────────────────────────────────── */
 .md-typeset .dx-hero {
+  position: relative;
+  overflow: hidden;
   margin: 0 0 2rem;
-  padding: 2rem 2.2rem;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--md-primary-fg-color--dark), var(--md-primary-fg-color--light));
+  padding: 2.4rem 2.4rem 2.2rem;
+  border-radius: var(--dx-radius);
+  background:
+    radial-gradient(60rem 20rem at 110% -40%, rgba(0, 188, 212, 0.28), transparent 60%),
+    linear-gradient(135deg, var(--md-primary-fg-color--dark), var(--md-primary-fg-color--light));
   color: #fff;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 10px 40px rgba(15, 19, 34, 0.22);
 }
 
 .md-typeset .dx-hero h1 {
-  margin: 0.4rem 0 0.2rem;
+  margin: 0.2rem 0 0.4rem;
   color: #fff;
+  font-size: 2.2rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .md-typeset .dx-hero .headerlink {
   display: none;
 }
 
-.md-typeset .dx-hero__lead {
-  margin: 0 0 1.4rem;
-  font-size: 1rem;
-  opacity: 0.85;
-}
-
-.md-typeset .dx-hero__flow {
-  margin: 0;
-  line-height: 2.4;
-}
-
-.md-typeset .dx-hero .dx-hero__flow a,
-.md-typeset .dx-hero__flow code {
-  padding: 0.25rem 0.7rem;
+.md-typeset .dx-hero__eyebrow {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.15rem 0.6rem;
   border-radius: 1rem;
   background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  color: #d8fbff;
+  font-size: 0.68rem;
   font-weight: 600;
-  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-.md-typeset .dx-hero .dx-hero__flow a:hover {
-  background: var(--md-accent-fg-color);
+.md-typeset .dx-hero__lead {
+  max-width: 38rem;
+  margin: 0 0 1.4rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  opacity: 0.92;
+}
+
+.md-typeset .dx-hero__actions {
+  margin: 0;
+}
+
+.md-typeset .dx-hero .md-button {
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  border-color: rgba(255, 255, 255, 0.55);
   color: #fff;
 }
 
-.md-typeset .dx-hero__arrow {
-  margin: 0 0.3rem;
-  color: var(--md-accent-fg-color);
+.md-typeset .dx-hero .md-button--primary {
+  border-color: var(--dx-accent);
+  background: var(--dx-accent);
+  color: #0f1322;
 }
 
-/* ── Homepage tables span the full width ─────────────────── */
-/* Material wraps tables in .md-typeset__scrollwrap at runtime */
+.md-typeset .dx-hero .md-button:hover {
+  border-color: #fff;
+  background: #fff;
+  color: var(--md-primary-fg-color--dark);
+}
+
+/* ── Flow (numbered horizontal steps) ────────────────────── */
+.md-typeset ol.dx-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: dx-flow;
+}
+
+.md-typeset ol.dx-flow > li {
+  position: relative;
+  margin: 0;
+  padding: 1rem 1rem 1rem 3.4rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: var(--dx-radius);
+  background: var(--md-default-bg-color);
+  box-shadow: var(--dx-shadow);
+  counter-increment: dx-flow;
+}
+
+.md-typeset ol.dx-flow > li::before {
+  content: counter(dx-flow);
+  position: absolute;
+  top: 0.95rem;
+  left: 1rem;
+  display: grid;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.md-typeset ol.dx-flow > li strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.95rem;
+}
+
+.md-typeset ol.dx-flow > li span {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.md-typeset ol.dx-flow > li code {
+  font-size: 0.72rem;
+}
+
+/* ── Stat tiles ──────────────────────────────────────────── */
+.md-typeset .dx-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.6rem;
+}
+
+.md-typeset .dx-stat {
+  padding: 1rem 1.1rem;
+  border-radius: var(--dx-radius);
+  background: var(--dx-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--dx-accent) 35%, transparent);
+}
+
+.md-typeset .dx-stat__value {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .dx-stat__label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.74rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* ── Pills ───────────────────────────────────────────────── */
+.md-typeset .dx-pill {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 1rem;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  background: var(--md-default-fg-color--lightest);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset .dx-pill--easy     { background: var(--dx-easy-soft);     color: var(--dx-easy); }
+.md-typeset .dx-pill--optional { background: var(--dx-optional-soft); color: var(--dx-optional); }
+.md-typeset .dx-pill--advanced { background: var(--dx-advanced-soft); color: var(--dx-advanced); }
+
+[data-md-color-scheme="slate"] .md-typeset .dx-pill--easy     { color: #5fd49a; }
+[data-md-color-scheme="slate"] .md-typeset .dx-pill--optional { color: #91a7ff; }
+[data-md-color-scheme="slate"] .md-typeset .dx-pill--advanced { color: #ffa94d; }
+
+/* ── Compare (two columns) ───────────────────────────────── */
+.md-typeset .dx-compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.4rem;
+}
+
+.md-typeset .dx-compare > div {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: var(--dx-radius);
+  background: var(--md-default-bg-color);
+}
+
+.md-typeset .dx-compare > div > :first-child {
+  margin-top: 0;
+}
+
+.md-typeset .dx-compare > div > :last-child {
+  margin-bottom: 0;
+}
+
+.md-typeset .dx-compare > div:last-child {
+  border-color: color-mix(in srgb, var(--dx-accent) 45%, transparent);
+  background: var(--dx-accent-soft);
+}
+
+/* ── Lead paragraph ──────────────────────────────────────── */
+.md-typeset .dx-lead {
+  max-width: 44rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.86rem;
+}
+
+/* ── Grid cards ──────────────────────────────────────────── */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > ol > li {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: var(--dx-radius);
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > ol > li:hover {
+  border-color: color-mix(in srgb, var(--dx-accent) 60%, transparent);
+  box-shadow: var(--dx-shadow);
+  transform: translateY(-2px);
+}
+
+.md-typeset .grid.cards > ul > li > p:first-child .twemoji,
+.md-typeset .grid.cards > ol > li > p:first-child .twemoji {
+  color: var(--dx-accent);
+}
+
+/* ── Code, tables, admonitions ───────────────────────────── */
+.md-typeset pre > code {
+  border-radius: 0.5rem;
+}
+
+.md-typeset table:not([class]) {
+  border-radius: 0.5rem;
+  overflow: auto;
+  font-size: 0.78rem;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--md-primary-fg-color);
+  color: #fff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background-color: var(--md-primary-fg-color--light);
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 0.5rem;
+}
+
+.md-typeset details > summary {
+  font-weight: 600;
+}
+
+/* ── Headings ────────────────────────────────────────────── */
+.md-typeset h2 {
+  font-size: 1.45em;
+  font-weight: 700;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset h3 {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--md-default-fg-color);
+}
+
+/* ── Links in dark mode ──────────────────────────────────── */
+[data-md-color-scheme="slate"] .md-typeset a {
+  color: #67d9ec;
+}
+
+[data-md-color-scheme="slate"] .md-typeset a:hover {
+  color: #a0eaf4;
+}
+
+/* ── Home page: give content room ────────────────────────── */
 .md-typeset .dx-hero ~ .md-typeset__scrollwrap .md-typeset__table {
   display: block;
 }
@@ -82,68 +340,407 @@
   width: 100%;
 }
 
-/* ── Grid cards ──────────────────────────────────────────── */
-.md-typeset .grid.cards > ul > li,
-.md-typeset .grid.cards > ol > li {
-  border: 1px solid var(--md-default-fg-color--lightest);
-  border-radius: 0.6rem;
-  transition: box-shadow 0.2s, transform 0.2s;
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .dx-hero {
+    padding: 1.6rem 1.2rem 1.4rem;
+  }
+
+  .md-typeset .dx-hero h1 {
+    font-size: 1.7rem;
+  }
 }
 
-.md-typeset .grid.cards > ul > li:hover,
-.md-typeset .grid.cards > ol > li:hover {
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
-  transform: translateY(-2px);
+/* ── Card grids with a fixed column count ────────────────── */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.cards.dx-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* ── Code blocks ─────────────────────────────────────────── */
-.md-typeset pre > code {
-  border-radius: 0.5rem;
+/* ── Glossary tooltips: keep the hint, lose the noise ────── */
+.md-typeset abbr {
+  border-bottom: none;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--md-default-fg-color--lighter);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: help;
 }
 
-/* ── Tables ──────────────────────────────────────────────── */
-.md-typeset table:not([class]) {
-  border-radius: 0.5rem;
-  overflow: auto;
-  font-size: 0.9em;
+.md-typeset .dx-hero abbr,
+.md-typeset ol.dx-flow strong abbr,
+.md-typeset .dx-stat abbr,
+.md-typeset .grid.cards strong abbr,
+.md-typeset h1 abbr,
+.md-typeset h2 abbr,
+.md-typeset h3 abbr {
+  text-decoration: none;
 }
 
-.md-typeset table:not([class]) th {
-  background-color: var(--md-primary-fg-color);
-  color: white;
+/* ── Compact flow: numbered chips in one row ─────────────── */
+.md-typeset ol.dx-flow.dx-flow--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
 }
 
-/* ── Admonitions ─────────────────────────────────────────── */
-.md-typeset .admonition,
-.md-typeset details {
-  border-radius: 0.5rem;
+.md-typeset ol.dx-flow.dx-flow--compact > li {
+  padding: 0.45rem 0.9rem 0.45rem 2.5rem;
+  box-shadow: none;
 }
 
-/* ── Links (dark mode) ───────────────────────────────────── */
-[data-md-color-scheme="slate"] .md-typeset a {
-  color: #67d9ec;
+.md-typeset ol.dx-flow.dx-flow--compact > li::before {
+  top: 0.45rem;
+  left: 0.6rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  font-size: 0.7rem;
 }
 
-[data-md-color-scheme="slate"] .md-typeset a:hover {
-  color: #a0eaf4;
+.md-typeset ol.dx-flow.dx-flow--compact > li strong {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4rem;
 }
 
-/* ── Nav tabs ────────────────────────────────────────────── */
-.md-tabs__link {
-  font-weight: 500;
-  letter-spacing: 0.01em;
+.md-typeset ol.dx-flow.dx-flow--compact > li span {
+  display: none;
 }
 
-/* ── Headings: H2 gets a rule, H3 is smaller and lighter ─── */
-.md-typeset h2 {
-  font-size: 1.5em;
-  font-weight: 700;
-  padding-bottom: 0.3em;
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+/* ── Hero: text left, commands right ─────────────────────── */
+@media screen and (min-width: 60em) {
+  .md-typeset .dx-hero:has(.dx-hero__code) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
 }
 
-.md-typeset h3 {
-  font-size: 1.1em;
+.md-typeset .dx-hero__code {
+  margin-top: 1.2rem;
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset .dx-hero__code {
+    margin-top: 0;
+  }
+}
+
+.md-typeset .dx-hero__code .highlight,
+.md-typeset .dx-hero__code pre {
+  margin: 0;
+}
+
+.md-typeset .dx-hero__code pre > code {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--dx-radius);
+  background: rgba(8, 11, 22, 0.55);
+  color: #e6edf7;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.md-typeset .dx-hero__code pre > code .c1,
+.md-typeset .dx-hero__code pre > code .c {
+  color: #7fdcea;
+}
+
+.md-typeset .dx-hero__code pre > code span:not(.c1):not(.c) {
+  color: inherit;
+}
+
+.md-typeset .dx-hero__code .md-code__button,
+.md-typeset .dx-hero__code .md-clipboard {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.md-typeset .dx-hero .md-button:not(.md-button--primary) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ── Phones: flow steps stack ────────────────────────────── */
+@media screen and (max-width: 30em) {
+  .md-typeset ol.dx-flow:not(.dx-flow--compact) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Hero: labelled command boxes ────────────────────────── */
+.md-typeset .dx-hero__label {
+  margin: 0 0 0.35rem;
+  color: #d8fbff;
+  font-size: 0.66rem;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.md-typeset .dx-hero__code .highlight + .dx-hero__label,
+.md-typeset .dx-hero__code div + .dx-hero__label {
+  margin-top: 1rem;
+}
+
+/* ── Quick install: two command boxes ────────────────────── */
+.md-typeset .dx-quick {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0 1.2rem;
+}
+
+.md-typeset .dx-quick > div {
+  min-width: 0;
+  padding: 0.9rem 1rem 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--dx-accent) 40%, transparent);
+  border-radius: var(--dx-radius);
+  background: var(--dx-accent-soft);
+}
+
+.md-typeset .dx-quick > div > p:first-child {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+}
+
+/* ── Pipeline: illustrated model, file, chip ─────────────── */
+.md-typeset .dx-pipeline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  margin: 1.2rem 0 1.8rem;
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset .dx-pipeline {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.md-typeset .dx-pipeline__stage {
+  padding: 1.2rem 1.2rem 0.8rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: var(--dx-radius);
+  background: var(--md-default-bg-color);
+  box-shadow: var(--dx-shadow);
+  text-align: center;
+}
+
+.md-typeset .dx-pipeline__stage img {
+  display: block;
+  width: 100%;
+  max-width: 9rem;
+  height: 5.6rem;
+  margin: 0 auto 0.6rem;
+  padding: 0.5rem;
+  border-radius: 0.6rem;
+  background: linear-gradient(160deg, #f3fbfd, #e6eef9);
+  box-sizing: content-box;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .dx-pipeline__stage img {
+  background: linear-gradient(160deg, #dfeef2, #cfd9ea);
+}
+
+.md-typeset .dx-pipeline__stage p {
+  margin: 0.3rem 0;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .dx-pipeline__stage p strong {
+  font-size: 0.95rem;
   color: var(--md-default-fg-color);
+}
+
+.md-typeset .dx-pipeline__link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.2rem 0.2rem;
+  text-align: center;
+}
+
+.md-typeset .dx-pipeline__link p {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.md-typeset .dx-pipeline__link a {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 1rem;
+  background: var(--md-primary-fg-color);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.md-typeset .dx-pipeline__link a:hover {
+  background: var(--dx-accent);
+  color: #0f1322;
+}
+
+.md-typeset .dx-pipeline__link span {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .dx-pipeline__link::after {
+  content: "↓";
+  color: var(--dx-accent);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset .dx-pipeline__link {
+    max-width: 7.5rem;
+  }
+
+  .md-typeset .dx-pipeline__link::after {
+    content: "→";
+  }
+}
+
+/* ── Journey: numbered stops on a line ───────────────────── */
+.md-typeset ol.dx-journey {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 1.4rem 0 1.2rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: dx-journey;
+}
+
+.md-typeset ol.dx-journey > li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1.2rem 2.8rem;
+  counter-increment: dx-journey;
+}
+
+.md-typeset ol.dx-journey > li::before {
+  content: counter(dx-journey);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  border: 2px solid var(--dx-accent);
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.md-typeset ol.dx-journey > li::after {
+  content: "";
+  position: absolute;
+  top: 1.9rem;
+  bottom: 0;
+  left: 0.9rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--dx-accent) 45%, transparent);
+}
+
+.md-typeset ol.dx-journey > li:last-child::after {
+  display: none;
+}
+
+.md-typeset ol.dx-journey > li strong {
+  display: block;
+  font-size: 0.92rem;
+  line-height: 1.9rem;
+}
+
+.md-typeset ol.dx-journey > li span {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+@media screen and (min-width: 60em) {
+  .md-typeset ol.dx-journey {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md-typeset ol.dx-journey > li {
+    padding: 2.6rem 1.2rem 0 0;
+  }
+
+  .md-typeset ol.dx-journey > li::after {
+    top: 0.9rem;
+    bottom: auto;
+    left: 1.9rem;
+    right: 0;
+    width: auto;
+    height: 2px;
+  }
+
+  .md-typeset ol.dx-journey > li:first-child::before {
+    border-color: var(--md-primary-fg-color);
+    background: var(--md-primary-fg-color);
+    color: #fff;
+  }
+}
+
+/* ── Long install commands wrap instead of scrolling ─────── */
+.md-typeset .dx-hero__code pre > code,
+.md-typeset .dx-quick pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.md-typeset .dx-hero__code pre > code {
+  padding-right: 2.6rem;
+}
+
+/* ── Compare with three columns ──────────────────────────── */
+.md-typeset .dx-compare.dx-compare--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.md-typeset .dx-compare.dx-compare--3 > div {
+  padding: 0.8rem 0.9rem;
+  font-size: 0.74rem;
+}
+
+/* ── Callout strip: one line and a few buttons ───────────── */
+.md-typeset .dx-callout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid color-mix(in srgb, var(--dx-accent) 40%, transparent);
+  border-radius: var(--dx-radius);
+  background: var(--dx-accent-soft);
+}
+
+.md-typeset .dx-callout p {
+  margin: 0;
+}
+
+.md-typeset .dx-callout .md-button {
+  margin: 0.15rem 0.3rem 0.15rem 0;
+  padding: 0.35em 1.1em;
+  font-size: 0.7rem;
 }
